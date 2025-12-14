@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<project name="location.sql" id="Project-6a7" database="MySql" >
+	<schema name="public" >
+		<table name="admin" spec="" >
+			<column name="id" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="name" type="VARCHAR" length="80" jt="12" mandatory="y" />
+			<column name="email" type="VARCHAR" length="80" jt="12" mandatory="y" />
+			<column name="password" type="VARCHAR" length="80" jt="12" mandatory="y" />
+			<column name="position" type="VARCHAR" length="70" jt="12" mandatory="y" >
+				<defo><![CDATA['Project Manager']]></defo>
+			</column>
+			<column name="Status" type="VARCHAR" length="30" jt="12" mandatory="y" >
+				<defo><![CDATA['Active']]></defo>
+			</column>
+			<column name="cid" type="TIMESTAMP" jt="93" mandatory="y" >
+				<defo><![CDATA[current_timestamp()]]></defo>
+			</column>
+			<column name="uid" type="TIMESTAMP" jt="93" mandatory="y" >
+				<defo><![CDATA[current_timestamp()]]></defo>
+				<column_options><![CDATA[ON UPDATE current_timestamp]]></column_options>
+			</column>
+			<column name="image" type="TEXT" jt="-1" mandatory="y" />
+			<column name="PRIMARY" type="VARCHAR" jt="12" mandatory="y" />
+			<index name="pk_admin" unique="PRIMARY_KEY" >
+				<column name="PRIMARY" />
+			</index>
+			<options><![CDATA[ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci]]></options>
+		</table>
+		<table name="assign_location" spec="" >
+			<column name="id" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="emp_id" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="location_id" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="distance_limit" type="INT" length="10" jt="4" mandatory="y" >
+				<defo><![CDATA[100]]></defo>
+			</column>
+			<column name="uid" type="TIMESTAMP" jt="93" mandatory="y" >
+				<defo><![CDATA[current_timestamp()]]></defo>
+				<column_options><![CDATA[ON UPDATE current_timestamp]]></column_options>
+			</column>
+			<column name="status" type="VARCHAR" length="20" jt="12" mandatory="y" >
+				<defo><![CDATA['Active']]></defo>
+			</column>
+			<column name="PRIMARY" type="VARCHAR" jt="12" mandatory="y" />
+			<index name="pk_assign_location" unique="PRIMARY_KEY" >
+				<column name="PRIMARY" />
+			</index>
+			<index name="unq_assign_location_emp_id" unique="UNIQUE_KEY" >
+				<column name="emp_id" />
+			</index>
+			<index name="unq_assign_location_location_id" unique="UNIQUE_KEY" >
+				<column name="location_id" />
+			</index>
+			<fk name="fk_assign_location" to_schema="public" to_table="emp_project_matrix" >
+				<fk_column name="emp_id" pk="emp_idemp_id" />
+			</fk>
+			<options><![CDATA[ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci]]></options>
+		</table>
+		<table name="assign_project_location" spec="" >
+			<column name="id" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="project_id" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="location_id" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="distance_limit" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="status" type="VARCHAR" length="30" jt="12" mandatory="y" >
+				<defo><![CDATA['Active']]></defo>
+			</column>
+			<column name="cid" type="TIMESTAMP" jt="93" mandatory="y" >
+				<defo><![CDATA[current_timestamp()]]></defo>
+				<column_options><![CDATA[ON UPDATE current_timestamp]]></column_options>
+			</column>
+			<column name="uid" type="TIMESTAMP" jt="93" mandatory="y" >
+				<defo><![CDATA[current_timestamp()]]></defo>
+				<column_options><![CDATA[ON UPDATE current_timestamp]]></column_options>
+			</column>
+			<column name="PRIMARY" type="VARCHAR" jt="12" mandatory="y" />
+			<index name="pk_assign_project_location" unique="PRIMARY_KEY" >
+				<column name="PRIMARY" />
+			</index>
+			<index name="unq_assign_project_location_project_id" unique="UNIQUE_KEY" >
+				<column name="project_id" />
+			</index>
+			<options><![CDATA[ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci ROW_FORMAT=COMPACT]]></options>
+		</table>
+		<table name="checkin" spec="" >
+			<column name="id" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="userId" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="lat" type="DOUBLE" jt="8" mandatory="y" />
+			<column name="longi" type="DOUBLE" jt="8" mandatory="y" />
+			<column name="address" type="TEXT" jt="-1" mandatory="y" />
+			<column name="distance" type="FLOAT" jt="7" mandatory="y" />
+			<column name="time" type="TIMESTAMP" jt="93" mandatory="y" >
+				<defo><![CDATA[current_timestamp()]]></defo>
+			</column>
+			<column name="PRIMARY" type="VARCHAR" jt="12" mandatory="y" />
+			<index name="pk_checkin" unique="PRIMARY_KEY" >
+				<column name="PRIMARY" />
+			</index>
+			<index name="unq_checkin_lat" unique="UNIQUE_KEY" >
+				<column name="lat" />
+				<column name="longi" />
+				<column name="address" />
+			</index>
+			<options><![CDATA[ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci]]></options>
+		</table>
+		<table name="checkout" spec="" >
+			<column name="id" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="userId" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="check_in_id" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="lat" type="DOUBLE" jt="8" mandatory="y" />
+			<column name="longi" type="DOUBLE" jt="8" mandatory="y" />
+			<column name="address" type="TEXT" jt="-1" mandatory="y" />
+			<column name="distance" type="FLOAT" jt="7" mandatory="y" />
+			<column name="time" type="TIMESTAMP" jt="93" mandatory="y" >
+				<defo><![CDATA[current_timestamp()]]></defo>
+			</column>
+			<column name="status" type="INT" length="11" jt="4" mandatory="y" >
+				<defo><![CDATA[0]]></defo>
+			</column>
+			<column name="PRIMARY" type="VARCHAR" jt="12" mandatory="y" />
+			<index name="pk_checkout" unique="PRIMARY_KEY" >
+				<column name="PRIMARY" />
+			</index>
+			<index name="unq_checkout_lat" unique="UNIQUE_KEY" >
+				<column name="lat" />
+				<column name="longi" />
+				<column name="address" />
+			</index>
+			<options><![CDATA[ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci]]></options>
+		</table>
+		<table name="emp_project_matrix" spec="" >
+			<column name="id" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="emp_idemp_id" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="project_id" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="status" type="VARCHAR" length="30" jt="12" mandatory="y" >
+				<defo><![CDATA['Active']]></defo>
+			</column>
+			<column name="start_date" type="DATE" jt="91" mandatory="y" />
+			<column name="end_date" type="DATE" jt="91" mandatory="y" />
+			<column name="cid" type="TIMESTAMP" jt="93" mandatory="y" >
+				<defo><![CDATA[current_timestamp()]]></defo>
+			</column>
+			<column name="uid" type="TIMESTAMP" jt="93" mandatory="y" >
+				<defo><![CDATA[current_timestamp()]]></defo>
+				<column_options><![CDATA[ON UPDATE current_timestamp]]></column_options>
+			</column>
+			<column name="PRIMARY" type="VARCHAR" jt="12" mandatory="y" />
+			<index name="pk_emp_project_matrix" unique="PRIMARY_KEY" >
+				<column name="PRIMARY" />
+			</index>
+			<index name="unq_emp_project_matrix_emp_idemp_id" unique="UNIQUE_KEY" >
+				<column name="emp_idemp_id" />
+			</index>
+			<options><![CDATA[ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci]]></options>
+		</table>
+		<table name="employee" spec="" >
+			<column name="emp_id" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="emp_name" type="VARCHAR" length="80" jt="12" mandatory="y" />
+			<column name="emp_gender" type="VARCHAR" length="18" jt="12" mandatory="y" />
+			<column name="emp_dob" type="DATE" jt="91" mandatory="y" />
+			<column name="emp_position" type="VARCHAR" length="70" jt="12" mandatory="y" />
+			<column name="emp_address" type="TEXT" jt="-1" mandatory="y" />
+			<column name="emp_mobile" type="VARCHAR" length="15" jt="12" mandatory="y" />
+			<column name="emp_email" type="VARCHAR" length="80" jt="12" mandatory="y" />
+			<column name="emp_password" type="VARCHAR" length="80" jt="12" mandatory="y" />
+			<column name="emp_joining_date" type="DATE" jt="91" mandatory="y" />
+			<column name="cid" type="TIMESTAMP" jt="93" mandatory="y" >
+				<defo><![CDATA[current_timestamp()]]></defo>
+			</column>
+			<column name="uid" type="TIMESTAMP" jt="93" mandatory="y" >
+				<defo><![CDATA[current_timestamp()]]></defo>
+				<column_options><![CDATA[ON UPDATE current_timestamp]]></column_options>
+			</column>
+			<column name="image" type="TEXT" jt="-1" mandatory="y" />
+			<column name="status" type="VARCHAR" length="30" jt="12" mandatory="y" >
+				<defo><![CDATA['Active']]></defo>
+			</column>
+			<column name="PRIMARY" type="VARCHAR" jt="12" mandatory="y" />
+			<index name="pk_employee" unique="PRIMARY_KEY" >
+				<column name="PRIMARY" />
+			</index>
+			<fk name="fk_employee_assign_location" to_schema="public" to_table="assign_location" >
+				<fk_column name="emp_id" pk="emp_id" />
+			</fk>
+			<fk name="fk_employee_messages" to_schema="public" to_table="messages" >
+				<fk_column name="emp_id" pk="emp_id" />
+			</fk>
+			<options><![CDATA[ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci ROW_FORMAT=COMPACT]]></options>
+		</table>
+		<table name="holiday" spec="" >
+			<column name="id" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="holiday_date" type="DATE" jt="91" mandatory="y" />
+			<column name="holiday_event" type="VARCHAR" length="80" jt="12" mandatory="y" />
+			<column name="status" type="VARCHAR" length="30" jt="12" mandatory="y" >
+				<defo><![CDATA['Active']]></defo>
+			</column>
+			<column name="cid" type="TIMESTAMP" jt="93" mandatory="y" >
+				<defo><![CDATA[current_timestamp()]]></defo>
+				<column_options><![CDATA[ON UPDATE current_timestamp]]></column_options>
+			</column>
+			<column name="uid" type="TIMESTAMP" jt="93" mandatory="y" >
+				<defo><![CDATA[current_timestamp()]]></defo>
+			</column>
+			<column name="PRIMARY" type="VARCHAR" jt="12" mandatory="y" />
+			<index name="pk_holiday" unique="PRIMARY_KEY" >
+				<column name="PRIMARY" />
+			</index>
+			<options><![CDATA[ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci]]></options>
+		</table>
+		<table name="master" spec="" >
+			<column name="id" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="lat" type="DOUBLE" jt="8" mandatory="y" />
+			<column name="longi" type="DOUBLE" jt="8" mandatory="y" />
+			<column name="address" type="TEXT" jt="-1" mandatory="y" />
+			<column name="status" type="VARCHAR" length="20" jt="12" mandatory="y" >
+				<defo><![CDATA['Active']]></defo>
+			</column>
+			<column name="PRIMARY" type="VARCHAR" jt="12" mandatory="y" />
+			<index name="pk_master" unique="PRIMARY_KEY" >
+				<column name="PRIMARY" />
+			</index>
+			<fk name="fk_master_assign_location" to_schema="public" to_table="assign_location" >
+				<fk_column name="id" pk="location_id" />
+			</fk>
+			<fk name="fk_master_master" to_schema="public" to_table="assign_project_location" >
+				<fk_column name="id" pk="project_id" />
+			</fk>
+			<fk name="fk_master_checkin" to_schema="public" to_table="checkin" >
+				<fk_column name="lat" pk="lat" />
+				<fk_column name="longi" pk="longi" />
+				<fk_column name="address" pk="address" />
+			</fk>
+			<fk name="fk_master_checkout" to_schema="public" to_table="checkout" >
+				<fk_column name="lat" pk="lat" />
+				<fk_column name="longi" pk="longi" />
+				<fk_column name="address" pk="address" />
+			</fk>
+			<options><![CDATA[ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci]]></options>
+		</table>
+		<table name="messages" spec="" >
+			<column name="id" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="emp_id" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="admin_id" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="message" type="TEXT" jt="-1" mandatory="y" />
+			<column name="viewStatus" type="VARCHAR" length="20" jt="12" mandatory="y" >
+				<defo><![CDATA['NotSeen']]></defo>
+			</column>
+			<column name="messageStatus" type="VARCHAR" length="30" jt="12" mandatory="y" >
+				<defo><![CDATA['Received']]></defo>
+			</column>
+			<column name="status" type="VARCHAR" length="20" jt="12" mandatory="y" >
+				<defo><![CDATA['Active']]></defo>
+			</column>
+			<column name="u_id" type="TIMESTAMP" jt="93" mandatory="y" >
+				<defo><![CDATA[current_timestamp()]]></defo>
+			</column>
+			<column name="PRIMARY" type="VARCHAR" jt="12" mandatory="y" />
+			<index name="pk_messages" unique="PRIMARY_KEY" >
+				<column name="PRIMARY" />
+			</index>
+			<index name="unq_messages_emp_id" unique="UNIQUE_KEY" >
+				<column name="emp_id" />
+			</index>
+			<options><![CDATA[ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci]]></options>
+		</table>
+		<table name="projects" spec="" >
+			<column name="project_id" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="project_name" type="VARCHAR" length="300" jt="12" mandatory="y" />
+			<column name="project_start_date" type="DATE" jt="91" mandatory="y" />
+			<column name="project_end_date" type="DATE" jt="91" mandatory="y" />
+			<column name="status" type="VARCHAR" length="30" jt="12" mandatory="y" >
+				<defo><![CDATA['Active']]></defo>
+			</column>
+			<column name="cid" type="TIMESTAMP" jt="93" mandatory="y" >
+				<defo><![CDATA[current_timestamp()]]></defo>
+			</column>
+			<column name="uid" type="TIMESTAMP" jt="93" mandatory="y" >
+				<defo><![CDATA[current_timestamp()]]></defo>
+				<column_options><![CDATA[ON UPDATE current_timestamp]]></column_options>
+			</column>
+			<column name="PRIMARY" type="VARCHAR" jt="12" mandatory="y" />
+			<index name="pk_projects" unique="PRIMARY_KEY" >
+				<column name="PRIMARY" />
+			</index>
+			<options><![CDATA[ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci]]></options>
+		</table>
+		<table name="theme" spec="" >
+			<column name="id" type="INT" length="11" jt="4" mandatory="y" />
+			<column name="theme" type="VARCHAR" length="80" jt="12" mandatory="y" />
+			<column name="useFor" type="VARCHAR" length="30" jt="12" mandatory="y" />
+			<column name="cid" type="TIMESTAMP" jt="93" mandatory="y" >
+				<defo><![CDATA[current_timestamp()]]></defo>
+			</column>
+			<column name="uid" type="TIMESTAMP" jt="93" mandatory="y" >
+				<defo><![CDATA[current_timestamp()]]></defo>
+				<column_options><![CDATA[ON UPDATE current_timestamp]]></column_options>
+			</column>
+			<column name="PRIMARY" type="VARCHAR" jt="12" mandatory="y" />
+			<index name="pk_theme" unique="PRIMARY_KEY" >
+				<column name="PRIMARY" />
+			</index>
+			<options><![CDATA[ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci]]></options>
+		</table>
+	</schema>
+	<layout name="Layout" id="Layout-13e4" show_relation="columns" >
+		<comment><![CDATA[Layout]]></comment>
+		<entity schema="public" name="admin" color="BED3F4" x="832" y="288" />
+		<entity schema="public" name="assign_location" color="BED3F4" x="272" y="48" />
+		<entity schema="public" name="assign_project_location" color="BED3F4" x="448" y="304" />
+		<entity schema="public" name="checkin" color="BED3F4" x="256" y="544" />
+		<entity schema="public" name="checkout" color="BED3F4" x="416" y="528" />
+		<entity schema="public" name="emp_project_matrix" color="BED3F4" x="480" y="48" />
+		<entity schema="public" name="employee" color="BED3F4" x="48" y="48" />
+		<entity schema="public" name="holiday" color="BED3F4" x="640" y="48" />
+		<entity schema="public" name="master" color="BED3F4" x="272" y="304" />
+		<entity schema="public" name="messages" color="BED3F4" x="48" y="384" />
+		<entity schema="public" name="projects" color="BED3F4" x="640" y="288" />
+		<entity schema="public" name="theme" color="BED3F4" x="832" y="48" />
+	</layout>
+</project>
